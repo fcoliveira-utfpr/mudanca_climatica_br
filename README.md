@@ -26,6 +26,8 @@ mudanca_climatica_br/
 ├── figuras/                   figuras do artigo (PNG, 300 dpi)
 │   └── suplementar/           figuras do Material Suplementar (S1 a S9)
 ├── requirements.txt
+├── LICENSE                    licença MIT (código)
+├── LICENSE-DADOS.md           licença CC BY 4.0 (dados e figuras)
 └── README.md
 ```
 
@@ -125,7 +127,10 @@ Dados climáticos: XAVIER, A. C.; SCANLON, B. R.; KING, C. W.; ALVES, A. I. New 
 
 ## Licença
 
-[INSERIR LICENÇA, por exemplo MIT para o código e CC BY 4.0 para dados e figuras]
+- Código (`code/`): licença MIT, ver [`LICENSE`](LICENSE).
+- Dados processados, tabelas de resultados e figuras: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0), ver [`LICENSE-DADOS.md`](LICENSE-DADOS.md).
+
+Os dados de origem (BR-DWGD, IBGE e Natural Earth) seguem as licenças de suas fontes.
 
 ## Contato
 
