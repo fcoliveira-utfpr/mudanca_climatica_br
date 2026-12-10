@@ -1,0 +1,14 @@
+# grades do Xavier (BR-DWGD), cerca de 1,2 GB: baixar da fonte original
+BR-DWGD_monthly/
+# malha municipal em resolução completa (262 MB, acima do limite do GitHub); recriada por 01_limites.py
+dados/limites/municipios.gpkg
+
+# texto do artigo em edição e material de trabalho interno
+artigo/
+analise_inicial/
+CLAUDE.md
+.claude/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

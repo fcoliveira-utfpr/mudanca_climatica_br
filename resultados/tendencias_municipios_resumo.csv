@@ -1,0 +1,29 @@
+bioma,variavel,n,pct_crescente,pct_decrescente,sen_mediana
+Amazônia,Tmed,503,89.264,0.0,0.03
+Amazônia,deficit,503,28.429,0.0,0.835
+Amazônia,etp,503,50.696,6.759,1.981
+Amazônia,pr,503,5.567,3.976,1.01
+Caatinga,Tmed,1095,86.758,0.0,0.033
+Caatinga,deficit,1095,4.11,1.096,2.382
+Caatinga,etp,1095,18.63,9.772,1.306
+Caatinga,pr,1095,0.0,1.644,-1.146
+Cerrado,Tmed,1062,75.8,0.0,0.03
+Cerrado,deficit,1062,39.548,0.0,4.026
+Cerrado,etp,1062,67.797,0.565,4.022
+Cerrado,pr,1062,0.471,19.492,-4.934
+Mata Atlântica,Tmed,2741,52.754,2.152,0.02
+Mata Atlântica,deficit,2741,15.469,1.861,1.486
+Mata Atlântica,etp,2741,50.967,7.333,2.343
+Mata Atlântica,pr,2741,0.62,9.777,-2.724
+Pampa,Tmed,160,14.375,0.625,0.008
+Pampa,deficit,160,0.0,0.0,0.008
+Pampa,etp,160,28.125,0.0,1.566
+Pampa,pr,160,4.375,0.0,2.007
+Pantanal,Tmed,9,55.556,0.0,0.021
+Pantanal,deficit,9,55.556,0.0,6.004
+Pantanal,etp,9,55.556,0.0,3.35
+Pantanal,pr,9,0.0,44.444,-6.088
+Brasil,Tmed,5570,66.032,1.077,0.026
+Brasil,deficit,5570,18.618,1.131,1.936
+Brasil,etp,5570,47.145,6.248,2.395
+Brasil,pr,5570,1.023,9.282,-2.289

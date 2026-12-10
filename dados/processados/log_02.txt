@@ -1,0 +1,25 @@
+Lendo grades do Xavier...
+  grade (360, 393, 391), período 1991-01 a 2020-12
+BHC anual (Thornthwaite-Mather, CAD = 100 mm)...
+BHC da normal climatológica...
+  fechamento do BHC normal (máx |P - ETR - EXC| anual): 0.003 mm
+Estatística zonal para 5570 municípios...
+  municípios sem pixel válido: 2
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+    2 municípios sem pixel interno -> pixel mais próximo: ['Fernando de Noronha', 'Bombinhas']
+NaN remanescentes (mensal): {'codigo_ibge': 0, 'ano': 0, 'mes': 0, 'Tmed': 0, 'pr': 0, 'etp': 0, 'deficit': 0, 'etr': 0, 'exc': 0}
+Arquivos gravados em dados/processados/.
+
+real	0m50.910s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,81 @@
+variavel,categoria,posicao,codigo_ibge,nome_municipio,uf_sigla,bioma,valor,z_bioma
+Tmed,maior_valor_absoluto,1,2405603,Jardim de Piranhas,RN,Caatinga,28.83,1.86
+Tmed,maior_valor_absoluto,2,2411809,São Fernando,RN,Caatinga,28.75,1.82
+Tmed,maior_valor_absoluto,3,2412807,São Rafael,RN,Caatinga,28.74,1.81
+Tmed,maior_valor_absoluto,4,2105906,Lago Verde,MA,Amazônia,28.73,2.18
+Tmed,maior_valor_absoluto,5,2101202,Bacabal,MA,Amazônia,28.71,2.16
+Tmed,menor_valor_absoluto,1,4202503,Bom Jardim da Serra,SC,Mata Atlântica,14.69,-3.12
+Tmed,menor_valor_absoluto,2,4218905,Urubici,SC,Mata Atlântica,14.82,-3.06
+Tmed,menor_valor_absoluto,3,4218954,Urupema,SC,Mata Atlântica,14.9,-3.03
+Tmed,menor_valor_absoluto,4,4318622,São José dos Ausentes,RS,Mata Atlântica,15.31,-2.86
+Tmed,menor_valor_absoluto,5,4211892,Painel,SC,Mata Atlântica,15.45,-2.79
+Tmed,anomalia_positiva_intrabioma,1,4319208,São Nicolau,RS,Pampa,21.84,2.25
+Tmed,anomalia_positiva_intrabioma,2,4314555,Pirapó,RS,Pampa,21.84,2.24
+Tmed,anomalia_positiva_intrabioma,3,4308656,Garruchos,RS,Pampa,21.83,2.24
+Tmed,anomalia_positiva_intrabioma,4,2105906,Lago Verde,MA,Amazônia,28.73,2.18
+Tmed,anomalia_positiva_intrabioma,5,4317707,Santo Antônio das Missões,RS,Pampa,21.77,2.17
+Tmed,anomalia_negativa_intrabioma,1,1400704,Uiramutã,RR,Amazônia,24.32,-4.08
+Tmed,anomalia_negativa_intrabioma,2,2924306,Piatã,BA,Caatinga,20.41,-3.85
+Tmed,anomalia_negativa_intrabioma,3,2921906,Mucugê,BA,Caatinga,20.77,-3.61
+Tmed,anomalia_negativa_intrabioma,4,2904001,Boninal,BA,Caatinga,20.8,-3.58
+Tmed,anomalia_negativa_intrabioma,5,5103361,Conquista D'oeste,MT,Amazônia,24.87,-3.3
+pr,maior_valor_absoluto,1,1600204,Calçoene,AP,Amazônia,3560.22,3.99
+pr,maior_valor_absoluto,2,1600501,Oiapoque,AP,Amazônia,3389.05,3.54
+pr,maior_valor_absoluto,3,1600105,Amapá,AP,Amazônia,3360.02,3.46
+pr,maior_valor_absoluto,4,1303809,São Gabriel da Cachoeira,AM,Amazônia,3242.82,3.15
+pr,maior_valor_absoluto,5,1600550,Pracuúba,AP,Amazônia,3176.1,2.98
+pr,menor_valor_absoluto,1,2919900,Macururé,BA,Caatinga,387.11,-1.96
+pr,menor_valor_absoluto,2,2907707,Chorrochó,BA,Caatinga,388.56,-1.95
+pr,menor_valor_absoluto,3,2900207,Abaré,BA,Caatinga,396.07,-1.9
+pr,menor_valor_absoluto,4,2607406,Itacuruba,PE,Caatinga,407.37,-1.84
+pr,menor_valor_absoluto,5,2927101,Rodelas,BA,Caatinga,407.44,-1.84
+pr,anomalia_positiva_intrabioma,1,2304400,Fortaleza,CE,Caatinga,1424.04,4.23
+pr,anomalia_positiva_intrabioma,2,3518701,Guarujá,SP,Mata Atlântica,2733.16,4.17
+pr,anomalia_positiva_intrabioma,3,1600204,Calçoene,AP,Amazônia,3560.22,3.99
+pr,anomalia_positiva_intrabioma,4,2304285,Eusébio,CE,Caatinga,1359.83,3.85
+pr,anomalia_positiva_intrabioma,5,3548500,Santos,SP,Mata Atlântica,2599.34,3.73
+pr,anomalia_negativa_intrabioma,1,2905206,Caetité,BA,Cerrado,691.07,-3.09
+pr,anomalia_negativa_intrabioma,2,2913408,Igaporã,BA,Cerrado,720.32,-2.95
+pr,anomalia_negativa_intrabioma,3,3160454,Santo Antônio do Retiro,MG,Cerrado,741.27,-2.86
+pr,anomalia_negativa_intrabioma,4,3143450,Montezuma,MG,Cerrado,742.35,-2.85
+pr,anomalia_negativa_intrabioma,5,2930402,Serra Preta,BA,Mata Atlântica,647.55,-2.79
+etp,maior_valor_absoluto,1,2513901,São Bento,PB,Caatinga,2148.78,2.22
+etp,maior_valor_absoluto,2,2413409,Serra Negra do Norte,RN,Caatinga,2139.78,2.17
+etp,maior_valor_absoluto,3,2414308,Timbaúba dos Batistas,RN,Caatinga,2139.62,2.17
+etp,maior_valor_absoluto,4,2405603,Jardim de Piranhas,RN,Caatinga,2137.78,2.16
+etp,maior_valor_absoluto,5,2412104,São João do Sabugi,RN,Caatinga,2132.86,2.13
+etp,menor_valor_absoluto,1,4218905,Urubici,SC,Mata Atlântica,925.36,-2.2
+etp,menor_valor_absoluto,2,4202503,Bom Jardim da Serra,SC,Mata Atlântica,930.14,-2.17
+etp,menor_valor_absoluto,3,4218954,Urupema,SC,Mata Atlântica,937.23,-2.13
+etp,menor_valor_absoluto,4,4215000,Rio Negrinho,SC,Mata Atlântica,946.27,-2.07
+etp,menor_valor_absoluto,5,4203303,Campo Alegre,SC,Mata Atlântica,948.56,-2.05
+etp,anomalia_positiva_intrabioma,1,2407500,Maxaranguape,RN,Mata Atlântica,1729.47,3.08
+etp,anomalia_positiva_intrabioma,2,2605459,Fernando de Noronha,PE,Mata Atlântica,1711.39,2.96
+etp,anomalia_positiva_intrabioma,3,2211308,Valença do Piauí,PI,Cerrado,1848.16,2.78
+etp,anomalia_positiva_intrabioma,4,2206902,Novo Oriente do Piauí,PI,Cerrado,1833.97,2.67
+etp,anomalia_positiva_intrabioma,5,2408102,Natal,RN,Mata Atlântica,1665.26,2.65
+etp,anomalia_negativa_intrabioma,1,4112009,Jaguariaíva,PR,Cerrado,1072.96,-3.06
+etp,anomalia_negativa_intrabioma,2,3523206,Itararé,SP,Cerrado,1124.27,-2.67
+etp,anomalia_negativa_intrabioma,3,3553856,Taquarivaí,SP,Cerrado,1131.47,-2.62
+etp,anomalia_negativa_intrabioma,4,3522406,Itapeva,SP,Cerrado,1138.98,-2.56
+etp,anomalia_negativa_intrabioma,5,2925105,Poções,BA,Caatinga,1339.6,-2.39
+deficit,maior_valor_absoluto,1,2900207,Abaré,BA,Caatinga,1576.66,2.15
+deficit,maior_valor_absoluto,2,2611101,Petrolina,PE,Caatinga,1570.68,2.13
+deficit,maior_valor_absoluto,3,2608750,Lagoa Grande,PE,Caatinga,1558.44,2.07
+deficit,maior_valor_absoluto,4,2612604,Santa Maria da Boa Vista,PE,Caatinga,1552.45,2.05
+deficit,maior_valor_absoluto,5,2605152,Dormentes,PE,Caatinga,1534.82,1.97
+deficit,menor_valor_absoluto,1,1300060,Amaturá,AM,Amazônia,0.0,-1.7
+deficit,menor_valor_absoluto,2,1301605,Fonte Boa,AM,Amazônia,0.0,-1.7
+deficit,menor_valor_absoluto,3,1302108,Japurá,AM,Amazônia,0.0,-1.7
+deficit,menor_valor_absoluto,4,1303601,Santa Isabel do Rio Negro,AM,Amazônia,0.0,-1.7
+deficit,menor_valor_absoluto,5,1303700,Santo Antônio do Içá,AM,Amazônia,0.0,-1.7
+deficit,anomalia_positiva_intrabioma,1,4312500,Mostardas,RS,Pampa,89.87,3.68
+deficit,anomalia_positiva_intrabioma,2,2609709,Orobó,PE,Mata Atlântica,811.71,3.46
+deficit,anomalia_positiva_intrabioma,3,2930402,Serra Preta,BA,Mata Atlântica,809.06,3.45
+deficit,anomalia_positiva_intrabioma,4,2609006,Macaparana,PE,Mata Atlântica,801.92,3.41
+deficit,anomalia_positiva_intrabioma,5,2613800,São Vicente Férrer,PE,Mata Atlântica,783.04,3.31
+deficit,anomalia_negativa_intrabioma,1,4112009,Jaguariaíva,PR,Cerrado,0.51,-2.39
+deficit,anomalia_negativa_intrabioma,2,3523206,Itararé,SP,Cerrado,2.51,-2.38
+deficit,anomalia_negativa_intrabioma,3,3553856,Taquarivaí,SP,Cerrado,5.76,-2.37
+deficit,anomalia_negativa_intrabioma,4,3522406,Itapeva,SP,Cerrado,6.31,-2.37
+deficit,anomalia_negativa_intrabioma,5,2803005,Itabaianinha,SE,Caatinga,514.95,-2.34

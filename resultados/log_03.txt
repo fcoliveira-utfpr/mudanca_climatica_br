@@ -1,0 +1,65 @@
+municípios: 5570
+         Tmed      pr     etp  deficit
+count  5570.0  5570.0  5570.0   5570.0
+mean     23.9  1364.4  1410.0    409.4
+std       2.9   454.7   244.3    401.4
+min      14.7   387.1   925.4      0.0
+25%      21.5  1059.3  1226.9     45.2
+50%      24.2  1396.0  1388.0    305.2
+75%      26.3  1647.6  1551.1    630.3
+max      28.8  3560.2  2148.8   1576.7
+
+municípios com |z_bioma| > 3 por variável: {'Tmed': 13, 'pr': 16, 'etp': 2, 'deficit': 16}
+
+Tendência nacional:
+   variavel      tendencia  p_valor  sen_slope     tau
+0     Tmed      Crescente   0.0003     0.0236  0.4713
+1       pr  Sem tendência   0.2535    -2.4236 -0.1494
+2      etp      Crescente   0.0010     2.2846  0.4253
+3  deficit  Sem tendência   0.1164     2.1418  0.2046
+
+Tendência por bioma:
+ variavel         Tmed  deficit    etp     pr
+bioma                                       
+Amazônia        0.000    0.212  0.020  0.669
+Caatinga        0.000    0.354  0.412  0.695
+Cerrado         0.000    0.005  0.000  0.087
+Mata Atlântica  0.003    0.050  0.001  0.239
+Pampa           0.695    0.858  0.080  0.775
+Pantanal        0.006    0.054  0.038  0.035
+  Tmed: municípios com tend. signif. crescente 66.0%, decrescente 1.1%
+  pr: municípios com tend. signif. crescente 1.0%, decrescente 9.3%
+  etp: municípios com tend. signif. crescente 47.1%, decrescente 6.2%
+  deficit: municípios com tend. signif. crescente 18.6%, decrescente 1.1%
+
+Tendências municipais (% de municípios):
+ variavel        Tmed  deficit   etp   pr
+bioma                                   
+Amazônia        89.3     28.4  50.7  5.6
+Brasil          66.0     18.6  47.1  1.0
+Caatinga        86.8      4.1  18.6  0.0
+Cerrado         75.8     39.5  67.8  0.5
+Mata Atlântica  52.8     15.5  51.0  0.6
+Pampa           14.4      0.0  28.1  4.4
+Pantanal        55.6     55.6  55.6  0.0
+
+Planilha: resultados_climas_brasil_xavier.xlsx
+
+Normais por bioma:
+                 Tmed_mean  pr_mean  etp_mean  deficit_mean  Tmed_count
+bioma                                                                 
+Amazônia            27.19  2044.17   1393.52        295.14         503
+Pantanal            26.52  1202.41   1460.28        367.49           9
+Caatinga            26.08   715.11   1759.27       1067.84        1095
+Cerrado             25.16  1362.80   1479.29        484.70        1062
+Mata Atlântica      22.07  1482.75   1261.08        161.32        2741
+Pampa               19.83  1662.76   1159.24         16.49         160
+
+Robustez:
+                 Tmed_dif_pct  pr_dif_pct  etp_dif_pct  deficit_dif_pct
+Amazônia                0.14        2.65        -0.84            -8.84
+Pantanal               -0.14      -18.70         1.27            36.40
+Caatinga                0.38       -2.92         1.22             3.70
+Cerrado                 1.32        0.67         1.18             6.74
+Mata Atlântica         -0.48        0.72        -0.79            -7.64
+Pampa                  -0.73       -6.71        -2.20            62.20

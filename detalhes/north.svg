@@ -1,0 +1,21 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 500 500"
+     width="500" height="500">
+
+  <text x="250" y="155"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="75"
+        font-weight="bold"
+        fill="black">N</text>
+
+  <path d="M250 190 L250 350 L145 390 Z"
+        fill="white"
+        stroke="black"
+        stroke-width="9"
+        stroke-linejoin="miter"/>
+
+  <path d="M250 190 L355 390 L250 350 Z"
+        fill="black"/>
+</svg>
