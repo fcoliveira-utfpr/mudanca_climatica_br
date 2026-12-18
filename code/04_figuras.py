@@ -309,6 +309,41 @@ def main():
         salvar(fig, nome)
 
     mapas_tend(gbio, t_bio, "bioma", "suplementar/figS05_tendencia_bioma")
+
+    # ---------- Fig. 8C: heatmap das tendências por bioma (Tabela 4 em forma gráfica) ----------
+    # Cor = declividade de Sen relativa ao maior |Q| da coluna (unidades diferentes por coluna);
+    # vermelho = mais quente/seco (na precipitação o sinal é invertido); * = p < 0,05.
+    cab = {v: f"{VARS[v]['label']}\n({VARS[v]['unit'].split('/')[0]} ano⁻¹)" for v in VAR_ORDER}
+    q = t_bio.pivot(index="bioma", columns="variavel", values="sen_slope").loc[ordem_bio, VAR_ORDER]
+    pv = t_bio.pivot(index="bioma", columns="variavel", values="p_valor").loc[ordem_bio, VAR_ORDER]
+    sig = t_bio.pivot(index="bioma", columns="variavel", values="significativo").loc[ordem_bio, VAR_ORDER]
+    cor = q / q.abs().max()
+    cor["pr"] = -cor["pr"]
+    rgba = plt.get_cmap("RdBu_r")((cor.values + 1) / 2)
+    rgba[~sig.values.astype(bool), :3] = 0.25 * rgba[~sig.values.astype(bool), :3] + 0.75  # não significativo: esmaecido
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    ax.imshow(rgba, aspect="auto")
+    for r in range(len(ordem_bio)):
+        for c, v in enumerate(VAR_ORDER):
+            val = q.iloc[r, c]
+            txt = br(val, 4 if v == "Tmed" else 2) + ("*" if sig.iloc[r, c] else "")
+            pp_ = pv.iloc[r, c]
+            ptx = "p < 0,001" if pp_ < 0.001 else f"p = {br(pp_, 4 if 0.045 < pp_ < 0.055 else 3)}"
+            claro = sig.iloc[r, c] and abs(cor.iloc[r, c]) > 0.6
+            ax.text(c, r - 0.12, txt, ha="center", va="center", fontsize=11,
+                    fontweight="bold" if sig.iloc[r, c] else "normal", color="white" if claro else "black")
+            ax.text(c, r + 0.22, ptx, ha="center", va="center", fontsize=8,
+                    color="white" if claro else "#444444")
+    ax.set_xticks(range(len(VAR_ORDER)), [cab[v] for v in VAR_ORDER], fontsize=9)
+    ax.set_yticks(range(len(ordem_bio)), ordem_bio, fontsize=10)
+    ax.xaxis.tick_top(); ax.tick_params(length=0); ax.grid(False)
+    ax.set_xticks(np.arange(-0.5, len(VAR_ORDER)), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(ordem_bio)), minor=True)
+    ax.grid(which="minor", color="white", lw=2); ax.tick_params(which="minor", length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    fig.tight_layout()
+    salvar(fig, "fig08C_heatmap_tendencia_bioma")
     mapas_tend(guf, t_uf, "uf_sigla", "fig09_tendencia_uf")
 
     # ---------- malha municipal simplificada (cache) ----------
