@@ -1,0 +1,86 @@
+% Material Suplementar do artigo "Biomas brasileiros e tendências do balanço hídrico (1991-2020)"
+% Compilar nesta pasta com:  latexmk -pdf material_suplementar.tex
+% As figuras são lidas direto de ../figuras/suplementar: ao regenerar os PNG (code/04_figuras.py),
+% basta recompilar para o PDF sair atualizado.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=justified]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figuras/suplementar/}}
+
+% Numeração S1, S2, ...
+\renewcommand{\thefigure}{S\arabic{figure}}
+\addto\captionsbrazilian{\renewcommand{\listfigurename}{Sumário das figuras}}
+
+% Figura ocupando a largura útil sem passar da altura da página
+\newcommand{\figsup}[3]{%
+  \begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{#1}
+    \caption[#2]{#2 #3}
+    \label{fig:#1}
+  \end{figure}
+  \clearpage}
+
+\title{Material Suplementar\\[0.4em]
+  \large Biomas brasileiros e tendências do balanço hídrico (1991--2020)}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\noindent Scripts, tabelas completas de resultados (normais e tendências por município, UF e bioma)
+e figuras em \url{https://github.com/fcoliveira-utfpr/mudanca_climatica_br}.
+
+\listoffigures
+\clearpage
+
+% \figsup{arquivo}{título (vai para o sumário)}{complemento da legenda}
+\figsup{figS01_heatmap_bioma}
+  {Perfil climático padronizado por bioma (escore z em relação à média dos biomas).}
+  {Os números indicam a média de cada variável na unidade original.}
+
+\figsup{figS02_mapa_normais_bioma}
+  {Distribuição espacial das normais climatológicas médias por bioma (1991 a 2020).}
+  {(a) Temperatura média do ar, (b) precipitação, (c) evapotranspiração potencial e (d) déficit hídrico.}
+
+\figsup{figS03_mapa_normais_uf}
+  {Distribuição espacial das normais climatológicas médias por unidade da federação (1991 a 2020).}
+  {(a) Temperatura média do ar, (b) precipitação, (c) evapotranspiração potencial e (d) déficit hídrico.}
+
+\figsup{figS04_ciclo_sazonal}
+  {Ciclo sazonal médio nacional (1991 a 2020).}
+  {(a) Temperatura média do ar, (b) precipitação, (c) evapotranspiração potencial e (d) déficit hídrico.}
+
+\figsup{figS05_tendencia_bioma}
+  {Magnitude da tendência de Sen por bioma (1991 a 2020).}
+  {(a) Temperatura média do ar, (b) precipitação, (c) evapotranspiração potencial e (d) déficit hídrico.
+   O contorno preto indica p $<$ 0,05.}
+
+\figsup{figS06_series_uf_Tmed}
+  {Séries anuais de temperatura média do ar por unidade da federação (1991 a 2020).}
+  {A linha tracejada indica a média nacional.}
+
+\figsup{figS07_series_uf_pr}
+  {Séries anuais de precipitação por unidade da federação (1991 a 2020).}
+  {A linha tracejada indica a média nacional.}
+
+\figsup{figS08_series_uf_etp}
+  {Séries anuais de evapotranspiração potencial por unidade da federação (1991 a 2020).}
+  {A linha tracejada indica a média nacional.}
+
+\figsup{figS09_series_uf_deficit}
+  {Séries anuais de déficit hídrico por unidade da federação (1991 a 2020).}
+  {A linha tracejada indica a média nacional.}
+
+\end{document}

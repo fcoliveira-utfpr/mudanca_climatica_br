@@ -12,3 +12,11 @@ CLAUDE.md
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# auxiliares do LaTeX
+material_suplementar/*.aux
+material_suplementar/*.fdb_latexmk
+material_suplementar/*.fls
+material_suplementar/*.lof
+material_suplementar/*.log
+material_suplementar/*.out
