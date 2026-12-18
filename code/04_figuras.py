@@ -70,6 +70,37 @@ def main():
         ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
         norte_escala(ax)
 
+    def graticula(ax, passo=10):
+        """Meridianos/paralelos (estilo da fig01) e rótulos de longitude (base) e latitude (esquerda)."""
+        from shapely.geometry import LineString, box
+        x0, x1 = XLIM; y0, y1 = YLIM
+        moldura = box(x0, y0, x1, y1)
+        base, esq = LineString([(x0, y0), (x1, y0)]), LineString([(x0, y0), (x0, y1)])
+        xt, xl, yt, yl = [], [], [], []
+        for lon in range(-80, -29, passo):
+            la = np.linspace(-40, 10, 200)
+            ln = LineString(np.c_[_tr.transform(np.full_like(la, lon), la)])
+            vis = ln.intersection(moldura)
+            if not vis.is_empty:
+                ax.plot(*vis.xy, color="#9a9a9a", lw=0.4, zorder=0.5)
+            pt = ln.intersection(base)
+            if pt.geom_type == "Point":
+                xt.append(pt.x); xl.append(f"{abs(lon)}°W")
+        for lat in range(-30, 11, passo):
+            lo = np.linspace(-85, -25, 200)
+            ln = LineString(np.c_[_tr.transform(lo, np.full_like(lo, lat))])
+            vis = ln.intersection(moldura)
+            if not vis.is_empty:
+                ax.plot(*vis.xy, color="#9a9a9a", lw=0.4, zorder=0.5)
+            pt = ln.intersection(esq)
+            if pt.geom_type == "Point":
+                yt.append(pt.y); yl.append("0°" if lat == 0 else f"{abs(lat)}°S" if lat < 0 else f"{lat}°N")
+        ax.set_xticks(xt, xl, fontsize=8); ax.set_yticks(yt, yl, fontsize=8)
+        ax.tick_params(length=3, width=0.6)
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_linewidth(0.6); sp.set_color("black")
+        ax.grid(False)
+
     def norte_escala(ax):
         """Seta norte (detalhes/north.svg) e escala 0-250-500 km no canto inferior esquerdo."""
         x0, x1 = XLIM; y0, y1 = YLIM
@@ -135,9 +166,9 @@ def main():
         fig, axes = plt.subplots(2, 2, figsize=(11, 11))
         for i, (ax, v) in enumerate(zip(axes.flat, VAR_ORDER)):
             g.plot(column=v, cmap=VARS[v]["cmap"], edgecolor="white", linewidth=0.5, ax=ax, legend=True,
-                   legend_kwds={"label": rotulo(v), "shrink": 0.6, "orientation": "horizontal", "pad": 0.02})
+                   legend_kwds={"label": rotulo(v), "shrink": 0.6, "orientation": "horizontal", "pad": 0.05})
             cbar_virgula(fig.axes[-1])
-            continente(ax); ax.set_axis_off(); letra(ax, i, x=0.02, y=0.95)
+            continente(ax); graticula(ax); letra(ax, i, x=0.075, y=0.95)
         fig.tight_layout()
         salvar(fig, nome)
 
@@ -204,6 +235,30 @@ def main():
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     salvar(fig, "fig08_series_bioma")
 
+    # ---------- Fig. 8B: mesmas séries em retrato (6 biomas x 4 variáveis), legível na largura da página ----------
+    fig, axes = plt.subplots(6, 4, figsize=(7.5, 9.5), sharex=True, sharey="col")
+    for r, b in enumerate(ordem_bio):
+        for c, v in enumerate(VAR_ORDER):
+            ax = axes[r, c]
+            s = ser_bio[ser_bio.bioma == b]
+            ax.plot(nac.ano, nac[v], color="black", lw=0.7, ls="--", alpha=0.6)
+            ax.plot(s.ano, s[v], color=CORES_BIOMA[b], lw=1.2)
+            t = t_bio[(t_bio.bioma == b) & (t_bio.variavel == v)].iloc[0]
+            if t.significativo:
+                ax.plot(s.ano, t.intercepto + t.sen_slope * (s.ano - s.ano.min()), color="red", lw=1.3)
+            ax.yaxis.set_major_locator(mticker.MaxNLocator(4)); virgula(ax)
+            ax.set_xticks([1995, 2005, 2015]); ax.tick_params(labelsize=7); ax.grid(lw=0.4)
+            if r == 0:
+                ax.set_title(f"{VARS[v]['label']}\n({VARS[v]['unit']})", fontsize=8.5)
+            if c == 0:
+                ax.set_ylabel(b, fontsize=9, fontweight="bold")
+    fig.legend(handles=[plt.Line2D([], [], color="gray", lw=1.2, label="Média do bioma"),
+                        plt.Line2D([], [], color="black", ls="--", lw=0.7, label="Média nacional"),
+                        plt.Line2D([], [], color="red", lw=1.3, label="Tendência de Sen (p < 0,05)")],
+               loc="lower center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, -0.005))
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    salvar(fig, "fig08B_tendencia_uf")
+
     # ---------- Fig. 11: séries anuais de Tmed por UF ----------
     for v in VAR_ORDER:
         ufs = sorted(ser_uf.uf_sigla.unique())
@@ -243,13 +298,13 @@ def main():
             g.plot(column="sen_slope", cmap="RdBu" if v == "pr" else "RdBu_r",
                    norm=TwoSlopeNorm(0, -vmax, vmax), edgecolor="white", linewidth=0.5, ax=ax, legend=True,
                    legend_kwds={"label": f"{VARS[v]['label']}: declividade de Sen ({VARS[v]['unit'].split('/')[0]}/ano)",
-                                "shrink": 0.6, "orientation": "horizontal", "pad": 0.02})
+                                "shrink": 0.6, "orientation": "horizontal", "pad": 0.05})
             cbar_virgula(fig.axes[-1])
             sig = g[g.significativo]
             if len(sig):
                 sig.boundary.plot(ax=ax, color="black", linewidth=1.5)
-            continente(ax); ax.set_axis_off()
-            letra(ax, i, x=0.02, y=0.95)
+            continente(ax); graticula(ax)
+            letra(ax, i, x=0.075, y=0.95)
         fig.tight_layout()
         salvar(fig, nome)
 
@@ -269,22 +324,23 @@ def main():
     ext = pd.read_csv(DIR_RESULT / "extremos_anomalias_municipios.csv", dtype={"codigo_ibge": str})
     gn = gmun.merge(normal, on="codigo_ibge")
     pts = gn.set_index("codigo_ibge").geometry.representative_point()
-    estilos = {"maior_valor_absoluto": ("o", "#b2182b", "5 maiores valores"),
-               "menor_valor_absoluto": ("o", "#2166ac", "5 menores valores"),
-               "anomalia_positiva_intrabioma": ("^", "black", "5 maiores anomalias no bioma (z > 0)"),
-               "anomalia_negativa_intrabioma": ("v", "black", "5 maiores anomalias no bioma (z < 0)")}
+    # (marcador, cor de preenchimento, cor da borda, tamanho, rótulo)
+    estilos = {"maior_valor_absoluto": ("*", "#d7191c", "black", 210, "5 maiores valores"),
+               "menor_valor_absoluto": ("o", "#08306b", "white", 75, "5 menores valores"),
+               "anomalia_positiva_intrabioma": ("^", "white", "black", 95, "5 maiores anomalias no bioma (z > 0)"),
+               "anomalia_negativa_intrabioma": ("v", "white", "black", 95, "5 maiores anomalias no bioma (z < 0)")}
     fig, axes = plt.subplots(2, 2, figsize=(12, 12.5))
     for i, (ax, v) in enumerate(zip(axes.flat, VAR_ORDER)):
         gn.plot(column=v, cmap=VARS[v]["cmap"], linewidth=0, ax=ax, legend=True,
-                legend_kwds={"label": rotulo(v), "shrink": 0.6, "orientation": "horizontal", "pad": 0.02})
+                legend_kwds={"label": rotulo(v), "shrink": 0.6, "orientation": "horizontal", "pad": 0.05})
         cbar_virgula(fig.axes[-1])
         gbio.boundary.plot(ax=ax, color="black", linewidth=0.5)
-        for cat, (mk_, cor, lab) in estilos.items():
+        for cat, (mk_, cor, borda, tam, lab) in estilos.items():
             cods = ext[(ext.variavel == v) & (ext.categoria == cat)].codigo_ibge
             pp = pts.loc[cods]
-            ax.scatter(pp.x, pp.y, marker=mk_, s=55, facecolor="none" if mk_ == "o" else "white",
-                       edgecolor=cor, linewidth=1.4, zorder=5, label=lab)
-        continente(ax); ax.set_axis_off(); letra(ax, i, x=0.02, y=0.95)
+            ax.scatter(pp.x, pp.y, marker=mk_, s=tam, facecolor=cor, edgecolor=borda,
+                       linewidth=1.4 if mk_ in "^v" else 0.7, zorder=5, label=lab)
+        continente(ax); graticula(ax); letra(ax, i, x=0.075, y=0.95)
     h, l = axes.flat[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
@@ -301,11 +357,11 @@ def main():
                                 norm=TwoSlopeNorm(0, -vmax, vmax), linewidth=0, ax=ax, legend=True,
                                 legend_kwds={"label": f"{VARS[v]['label']}: declividade de Sen "
                                                       f"({VARS[v]['unit'].split('/')[0]}/ano)",
-                                             "shrink": 0.6, "orientation": "horizontal", "pad": 0.02,
+                                             "shrink": 0.6, "orientation": "horizontal", "pad": 0.05,
                                              "extend": "both"})
         cbar_virgula(fig.axes[-1])
         gbio.boundary.plot(ax=ax, color="black", linewidth=0.5)
-        continente(ax); ax.set_axis_off(); letra(ax, i, x=0.02, y=0.95)
+        continente(ax); graticula(ax); letra(ax, i, x=0.075, y=0.95)
     fig.legend(handles=[Patch(facecolor="#e3e3e3", label="Sem tendência significativa (p ≥ 0,05)")],
                loc="lower center", frameon=False, bbox_to_anchor=(0.5, -0.0))
     fig.tight_layout(rect=(0, 0.03, 1, 1))
